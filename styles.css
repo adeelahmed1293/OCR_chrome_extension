@@ -1,0 +1,92 @@
+/* SnapOCR Base Styles */
+
+.snapocr-hidden {
+  display: none !important;
+}
+
+.snapocr-selection-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2147483646;
+  pointer-events: none;
+}
+
+.snapocr-selection-container.active {
+  pointer-events: all;
+}
+
+#snapocr-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2147483646;
+  cursor: crosshair;
+}
+
+#snapocr-selection {
+  position: absolute;
+  border: 2px solid #2563EB;
+  background: rgba(37, 99, 235, 0.1);
+  pointer-events: none;
+  display: none;
+}
+
+#snapocr-selection.visible {
+  display: block;
+}
+
+.snapocr-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #1E293B;
+  color: #F8FAFC;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  z-index: 2147483647;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: snapocr-fadeIn 0.2s ease-out;
+}
+
+.snapocr-toast.success {
+  border-left: 4px solid #10B981;
+}
+
+.snapocr-toast.error {
+  border-left: 4px solid #EF4444;
+}
+
+.snapocr-toast.warning {
+  border-left: 4px solid #F59E0B;
+}
+
+@keyframes snapocr-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes snapocr-fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
